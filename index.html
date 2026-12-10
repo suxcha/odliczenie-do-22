@@ -1,0 +1,83 @@
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #102F25, #174C39, #0B241C);
+  color: #F1F3E9;
+  text-align: center;
+}
+
+.card {
+  background: #193D30;
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 22px;
+  border-radius: 26px;
+  border: 1px solid #47745B;
+  box-shadow: 0 15px 50px #06181080;
+}
+
+h1 { font-size: 25px; color: #E8F0D8; }
+
+.clock {
+  font-size: clamp(45px, 12vw, 65px);
+  font-weight: bold;
+  color: #B5D6A0;
+  margin: 30px 0 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  background: #294D3D;
+  height: 14px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 22px 0;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #8FBF78, #D0DDA8);
+  transition: width .5s;
+}
+
+.message {
+  background: #244A38;
+  border: 1px solid #47745B;
+  padding: 22px;
+  border-radius: 18px;
+  margin: 22px 0;
+  min-height: 90px;
+  line-height: 1.6;
+  color: #F1F3E9;
+}
+
+button {
+  background: #789B64;
+  color: #10291F;
+  border: 0;
+  border-radius: 25px;
+  padding: 14px 22px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.small { color: #B5C9B5; font-size: 12px; }
+
+.heart {
+  font-size: 30px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.2); }
+}
