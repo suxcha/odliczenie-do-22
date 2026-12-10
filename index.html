@@ -1,5 +1,15 @@
 
-* { box-sizing: border-box; }
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misja do 22:00 💚</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -9,75 +19,239 @@ body {
   justify-content: center;
   padding: 20px;
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #102F25, #174C39, #0B241C);
-  color: #F1F3E9;
+  background: linear-gradient(135deg, #071E16, #123D2D, #1B503A);
+  color: #F1F1E5;
   text-align: center;
+  overflow-x: hidden;
 }
 
 .card {
-  background: #193D30;
+  background: #153B2C;
   width: 100%;
-  max-width: 430px;
-  padding: 30px 22px;
-  border-radius: 26px;
-  border: 1px solid #47745B;
-  box-shadow: 0 15px 50px #06181080;
+  max-width: 440px;
+  padding: 32px 24px;
+  border-radius: 25px;
+  border: 1px solid #52745A;
+  box-shadow: 0 15px 50px #00000055;
 }
 
-h1 { font-size: 25px; color: #E8F0D8; }
+.emoji {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 25px;
+  color: #E5EAD7;
+}
+
+.subtitle {
+  color: #B5C9B5;
+  font-size: 14px;
+}
 
 .clock {
   font-size: clamp(45px, 12vw, 65px);
   font-weight: bold;
-  color: #B5D6A0;
-  margin: 30px 0 5px;
+  color: #C0D9A8;
+  margin: 30px 0 8px;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+
+.label {
+  color: #D3DFC7;
+  font-size: 13px;
+  letter-spacing: 2px;
 }
 
 .progress {
+  height: 13px;
   background: #294D3D;
-  height: 14px;
   border-radius: 20px;
   overflow: hidden;
-  margin: 22px 0;
+  margin: 25px 0 12px;
 }
 
 .bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #8FBF78, #D0DDA8);
-  transition: width .5s;
+  background: linear-gradient(90deg, #789B64, #C0D9A8);
+  border-radius: 20px;
+  transition: width 0.5s;
+}
+
+.percent {
+  font-size: 13px;
+  color: #B5C9B5;
 }
 
 .message {
-  background: #244A38;
-  border: 1px solid #47745B;
-  padding: 22px;
-  border-radius: 18px;
-  margin: 22px 0;
-  min-height: 90px;
+  background: #204B37;
+  border: 1px solid #52745A;
+  padding: 23px 15px;
+  border-radius: 17px;
+  margin: 25px 0;
+  min-height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1.6;
-  color: #F1F3E9;
+  color: #F1F1E5;
 }
 
 button {
-  background: #789B64;
+  background: #B5CD99;
   color: #10291F;
-  border: 0;
-  border-radius: 25px;
-  padding: 14px 22px;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 24px;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-.small { color: #B5C9B5; font-size: 12px; }
-
-.heart {
-  font-size: 30px;
-  animation: pulse 1s infinite;
+button:hover {
+  transform: scale(1.05);
+  background: #D5E6BE;
 }
 
-@keyframes pulse {
-  50% { transform: scale(1.2); }
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #A8BDA9;
+  line-height: 1.7;
 }
+
+#finish {
+  display: none;
+  font-size: 20px;
+  color: #D5E6BE;
+  line-height: 1.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="emoji">🌿</div>
+
+<h1>OPERACJA: 22:00</h1>
+
+<p class="subtitle">
+Misja przetrwania końcówki zmiany
+</p>
+
+<div id="main">
+
+<div class="clock" id="clock">00:00:00</div>
+
+<div class="label">DO KOŃCA ZMIANY</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="percent" id="percent">
+Ładowanie motywacji...
+</div>
+
+<div class="message" id="message">
+💚 Dasz radę! Jeszcze trochę i jesteś wolnym człowiekiem!
+</div>
+
+<button onclick="motivate()">
+POTRZEBUJĘ MOTYWACJI 😂
+</button>
+
+<div class="footer">
+🏆 Poziom zmęczenia: wysoki<br>
+💪 Poziom wytrwałości: legendarny<br>
+🏡 Cel: POWRÓT DO DOMU
+</div>
+
+</div>
+
+<div id="finish">
+🎉🎉🎉<br>
+KONIEC ZMIANY!<br>
+JESTEŚ WOLNY!<br>
+🏃💚<br><br>
+ŻADNA SIŁA NIE ZATRZYMA CIĘ W DRODZE DO DOMU!
+</div>
+
+</div>
+
+<script>
+
+const messages = [
+"💚 Dasz radę! Jesteś już bliżej niż dalej!",
+"😂 Jeszcze trochę i praca przestaje istnieć!",
+"🍕 Pomyśl o jedzeniu, które czeka w domu!",
+"🛋️ Kanapa już za Tobą tęskni!",
+"🏆 Jesteś bohaterem tej zmiany!",
+"💸 Każda minuta to pieniądze!",
+"🚀 Głowa do góry, wojowniku!",
+"🐸 Nawet żaba wierzy, że dasz radę!",
+"❤️ Ktoś tam trzyma za Ciebie kciuki!",
+"🌿 Spokojnie, wszystko będzie dobrze!",
+"😎 Za chwilę będziesz już tylko wspominać tę zmianę!",
+"🏡 Dom. Cisza. Spokój. To już niedługo!"
+];
+
+function motivate() {
+  const random = Math.floor(Math.random() * messages.length);
+  document.getElementById("message").textContent = messages[random];
+}
+
+function updateClock() {
+
+  const now = new Date();
+  const end = new Date(now);
+
+  end.setHours(22, 0, 0, 0);
+
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+
+  const diff = end - now;
+
+  if (diff <= 0) {
+    document.getElementById("clock").textContent = "00:00:00";
+    document.getElementById("bar").style.width = "100%";
+    document.getElementById("percent").textContent = "100% ZA TOBĄ!";
+    document.getElementById("main").style.display = "none";
+    document.getElementById("finish").style.display = "block";
+    return;
+  }
+
+  const hours = Math.floor(diff / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("clock").textContent =
+    String(hours).padStart(2, "0") + ":" +
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+
+  const progress = Math.max(0, Math.min(100,
+    ((now - start) / (end - start)) * 100
+  ));
+
+  document.getElementById("bar").style.width = progress + "%";
+
+  document.getElementById("percent").textContent =
+    "Już " + progress.toFixed(1) + "% drogi do wolności 💪";
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+</script>
+
+</body>
+</html>
